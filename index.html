@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare AI - Mental Health Support</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header>
+        <h1 class="logo">🧠 MindCare AI</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#chat">AI Chat</a>
+            <a href="#mood">Mood Tracker</a>
+            <a href="#resources">Resources</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Your Personal AI Mental Health Companion</h2>
+            <p>Talk, track your mood, and improve your well-being with intelligent support.</p>
+            <button onclick="scrollToChat()">Start Talking</button>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features">
+
+        <div class="card">
+            <i class="fas fa-comments"></i>
+            <h3>AI Chat Support</h3>
+            <p>Chat with an AI assistant anytime you need emotional support.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-smile"></i>
+            <h3>Mood Tracker</h3>
+            <p>Track your daily emotions and understand your mental health patterns.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-book"></i>
+            <h3>Wellness Resources</h3>
+            <p>Access helpful articles, tips, and self-care techniques.</p>
+        </div>
+
+    </section>
+
+    <!-- ===== CHAT SECTION ===== -->
+    <section id="chat" class="chat-section">
+        <h2>💬 Talk to AI</h2>
+
+        <div class="chat-box">
+            <div id="messages"></div>
+
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="Type your message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MOOD TRACKER ===== -->
+    <section id="mood" class="mood-section">
+        <h2>😊 How are you feeling today?</h2>
+
+        <div class="mood-buttons">
+            <button onclick="saveMood('Happy')">😊 Happy</button>
+            <button onclick="saveMood('Neutral')">😐 Neutral</button>
+            <button onclick="saveMood('Sad')">😢 Sad</button>
+        </div>
+
+        <p id="moodResult"></p>
+    </section>
+
+    <!-- ===== RESOURCES ===== -->
+    <section id="resources" class="resources">
+        <h2>📚 Mental Health Resources</h2>
+
+        <ul>
+            <li>🧘 Meditation & Breathing Exercises</li>
+            <li>📖 Stress Management Techniques</li>
+            <li>💡 Positive Thinking Tips</li>
+            <li>📞 Helpline Information</li>
+        </ul>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+        <h2>📞 Need Immediate Help?</h2>
+        <p>If you're in crisis, please contact a professional or helpline immediately.</p>
+        <button>Contact Support</button>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2026 MindCare AI | You are not alone ❤️</p>
+    </footer>
+
+    <!-- ===== JS ===== -->
+    <script src="script.js"></script>
+
+    <!-- ===== BASIC SCRIPT ===== -->
+    <script>
+        function scrollToChat() {
+            document.getElementById("chat").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function sendMessage() {
+            let input = document.getElementById("userInput").value;
+            let messages = document.getElementById("messages");
+
+            if (input.trim() === "") return;
+
+            messages.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+            let reply = getBotReply(input);
+            messages.innerHTML += "<p><b>AI:</b> " + reply + "</p>";
+
+            document.getElementById("userInput").value = "";
+        }
+
+        function getBotReply(input) {
+            input = input.toLowerCase();
+
+            if (input.includes("sad")) {
+                return "I'm here for you 💙. Want to talk about it?";
+            } else if (input.includes("stress")) {
+                return "Take a deep breath. You're doing great!";
+            } else {
+                return "Tell me more about how you feel.";
+            }
+        }
+
+        function saveMood(mood) {
+            localStorage.setItem("mood", mood);
+            document.getElementById("moodResult").innerText = "You feel: " + mood;
+        }
+    </script>
+
+</body>
+</html>
